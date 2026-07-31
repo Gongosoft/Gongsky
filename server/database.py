@@ -1,8 +1,12 @@
+import os
 from datetime import datetime
 
 import peewee
 
-db = peewee.SqliteDatabase('feed_database.db')
+DB_PATH = os.environ.get('DB_PATH', os.path.join(os.path.dirname(__file__), '..', 'data', 'feed_database.db'))
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
+db = peewee.SqliteDatabase(DB_PATH)
 
 
 class BaseModel(peewee.Model):
