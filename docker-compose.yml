@@ -1,0 +1,19 @@
+services:
+  gongsky:
+    container_name: gongsky-feed
+    build: .
+    restart: unless-stopped
+    networks:
+      - bluesky
+    ports:
+      - 8080:8080
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    labels:
+      net.unraid.docker.icon: 'https://cdn.bergbok.computer/images/bluesky.png'
+
+networks:
+  bluesky:
+    name: bluesky
