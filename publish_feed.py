@@ -32,7 +32,7 @@ PASSWORD: str = os.environ.get('PASSWORD')
 
 # The hostname of the server where feed server will be hosted
 # Ex: feed.bsky.dev
-HOSTNAME: str = os.environ.get('HOSTNAME')
+FEEDGEN_HOSTNAME: str = os.environ.get('FEEDGEN_HOSTNAME')
 
 # A short name for the record that will show in urls
 # Lowercase with no spaces.
@@ -71,7 +71,7 @@ def main():
 
     feed_did = SERVICE_DID
     if not feed_did:
-        feed_did = f'did:web:{HOSTNAME}'
+        feed_did = f'did:web:{FEEDGEN_HOSTNAME}'
 
     avatar_blob = None
     if AVATAR_PATH:

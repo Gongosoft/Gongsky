@@ -8,17 +8,17 @@ from server.logger import logger
 load_dotenv()
 
 SERVICE_DID = os.environ.get('SERVICE_DID')
-HOSTNAME = os.environ.get('HOSTNAME')
+FEEDGEN_HOSTNAME = os.environ.get('FEEDGEN_HOSTNAME')
 FLASK_RUN_FROM_CLI = os.environ.get('FLASK_RUN_FROM_CLI')
 
 if FLASK_RUN_FROM_CLI:
     logger.setLevel(logging.DEBUG)
 
-if not HOSTNAME:
-    raise RuntimeError('You should set "HOSTNAME" environment variable first.')
+if not FEEDGEN_HOSTNAME:
+    raise RuntimeError('You should set "FEEDGEN_HOSTNAME" environment variable first.')
 
 if not SERVICE_DID:
-    SERVICE_DID = f'did:web:{HOSTNAME}'
+    SERVICE_DID = f'did:web:{FEEDGEN_HOSTNAME}'
 
 
 FEED_URI = os.environ.get('FEED_URI')

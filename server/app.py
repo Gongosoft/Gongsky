@@ -35,7 +35,7 @@ def index():
 
 @app.route('/.well-known/did.json', methods=['GET'])
 def did_json():
-    if not config.SERVICE_DID.endswith(config.HOSTNAME):
+    if not config.SERVICE_DID.endswith(config.FEEDGEN_HOSTNAME):
         return '', 404
 
     return jsonify({
@@ -45,7 +45,7 @@ def did_json():
             {
                 'id': '#bsky_fg',
                 'type': 'BskyFeedGenerator',
-                'serviceEndpoint': f'https://{config.HOSTNAME}'
+                'serviceEndpoint': f'https://{config.FEEDGEN_HOSTNAME}'
             }
         ]
     })
