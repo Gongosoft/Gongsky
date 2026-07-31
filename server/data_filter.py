@@ -46,7 +46,54 @@ def operations_callback(ops: defaultdict) -> None:
     # After our feed alg we can save posts into our DB
     # Also, we should process deleted posts to remove them from our DB and keep it in sync
 
-    # for example, let's create our custom feed that will contain all posts that contains 'python' related text
+    gongoids = {
+        'did:plc:633zbag7eg7shs74fgquw72i',  # bassclefff
+        'did:plc:ibqk5xejzve3ujnel46z5snh',  # bergbok
+        'did:plc:nbm6qxu5lyy6gxpy4f5nnjay',  # bignoli
+        'did:plc:kibxt4mr7tkdccoze4luh2hn',  # boardsofcanada
+        'did:plc:7ulvkmr5hlpydtwwsfikwqqe',  # brux
+        'did:plc:ac6fwtaajav6l6rn7lou6i4p',  # budderdog
+        'did:plc:w6rcy4s7npt3lfsk5amsq25j',  # buttcharity
+        'did:plc:mo6cw2r7aet2xjgyvf3dymb3',  # carlsagan
+        'did:plc:nfsledmevxe7z4c4e6l3n3mv',  # colladeeral
+        'did:plc:4r4zo3e5eoaovumbbtqkjl67',  # deoramusic
+        'did:plc:un6rogvacaybr7fv7jnxawpt',  # desertp
+        'did:plc:7gryrsxxbzlslrqhvdxojv3m',  # dragoneye
+        'did:plc:cqcgjpubaiwxocme42n3r552',  # drawde
+        'did:plc:32gyjmlsxmdsbc7axiro2hvo',  # gearomatic
+        'did:plc:cmto3ttcys52ezrx7ia4vdht',  # gnome
+        'did:plc:k6arep5d6kbtb7afw3arobpu',  # godliestcat
+        'did:plc:vc6ee2s7hun4mp2rk2xshhej',  # greatsphynx
+        'did:plc:ioowiwf4fd43nwyv3jun6v7x',  # greatzott
+        'did:plc:w3kacqqlevxjbaf4ut4nez5v',  # guardison
+        'did:plc:kcls2zetdhlejwhryxqhk3oi',  # hackerling
+        'did:plc:shjwygp2angs3eraplso77eb',  # icarus
+        'did:plc:prm766kbsu5vaz5rm6ycgkyf',  # ironchefbot
+        'did:plc:5qbmebe7mmv2q7ptl3v7za22',  # karmalsauce
+        'did:plc:kdeisu3yjw54bjl3cde24u35',  # kythuulu
+        'did:plc:q5ap2dd2mmqzho45x6l3cdsz',  # lcolonq
+        'did:plc:imsqhustqua3cfzbc7kulqm3',  # leon
+        'did:plc:o6jnkzndgfhbr25wq4hfrkos',  # lichlegacy
+        'did:plc:zn54c4xey3whkda3znpj7iub',  # llug
+        'did:plc:etw53bnv46yyejvg2gw2o7s3',  # moths
+        'did:plc:qa43jp2tvgs5sujuoh6hsbpm',  # muteberry
+        'did:plc:5jzl7f7gx4ieexpbnbt6vbiz',  # nasticrimeboy
+        'did:plc:c7bcst75zux23vyx3utataor',  # plorf
+        'did:plc:edx5w2xejkeb55jf5vpvatau',  # raxxmus
+        'did:plc:7ae2gyakrmwbo4r4gsxa3occ',  # rdsk
+        'did:plc:3wzspq724pjhyyl5vj4frqkz',  # redvox
+        'did:plc:ihxrl5toqs24m7wa5ve5jt7w',  # regaulity
+        'did:plc:koodqifj6iijrjltrsgry52t',  # senecaa
+        'did:plc:iweb77wwhtdkfhxbch6n4gpu',  # sloaneliest
+        'did:plc:n5e2kmkrgcfez5os6loao26q',  # spritersresource
+        'did:plc:wnwrypvuyrkauon3jj6skkws',  # stiegr
+        'did:plc:k3ekfd6huc6jv2jwspjkemj6',  # sudzu97
+        'did:plc:twyz6havoetonhvmgy2mnmj6',  # themonotonist
+        'did:plc:bk3vpg34nie3aaxibp6c5q2k',  # vidyabum
+        'did:plc:pmjpzdhhixh7mnauatxqbjn5',  # vinny
+        'did:plc:ghun46bmvzjih7izlk5urdq5',  # zazzo
+        'did:plc:xusek35mpuyap3uzmfzv65nl',  # zomo
+    }
 
     posts_to_create = []
     for created_post in ops[models.ids.AppBskyFeedPost]['created']:
@@ -57,7 +104,6 @@ def operations_callback(ops: defaultdict) -> None:
         post_with_video = isinstance(record.embed, models.AppBskyEmbedVideo.Main)
         inlined_text = record.text.replace('\n', ' ')
 
-        # print all texts just as demo that data stream works
         logger.debug(
             f'NEW POST '
             f'[CREATED_AT={record.created_at}]'
@@ -70,8 +116,7 @@ def operations_callback(ops: defaultdict) -> None:
         if should_ignore_post(created_post):
             continue
 
-        # only python-related posts
-        if 'python' in record.text.lower():
+        if author in gongoids or 'gongo' in record.text.lower():
             reply_root = reply_parent = None
             if record.reply:
                 reply_root = record.reply.root.uri
